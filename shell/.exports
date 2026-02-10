@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# AI/ML Environment Variables
+# Source: https://github.com/kagithamanoj/dotfiles-ai
+# Copy to .env.local and fill in real values — NEVER commit .env.local!
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ── API Keys (NEVER hardcode — use .env.local) ──────────────────────────────
+# These are loaded from .env.local by the functions in .functions
+# export OPENAI_API_KEY=""
+# export ANTHROPIC_API_KEY=""
+# export TAVILY_API_KEY=""
+# export HF_TOKEN=""
+
+# ── Python ───────────────────────────────────────────────────────────────────
+export PYTHONDONTWRITEBYTECODE=1       # Don't create .pyc files
+export PYTHONUNBUFFERED=1               # Unbuffered stdout/stderr
+export PIP_REQUIRE_VIRTUALENV=true      # Prevent accidental global installs
+
+# ── CUDA / GPU ───────────────────────────────────────────────────────────────
+export CUDA_DEVICE_ORDER=PCI_BUS_ID     # Consistent GPU ordering
+# export CUDA_VISIBLE_DEVICES=0          # Limit to GPU 0
+
+# ── Hugging Face ─────────────────────────────────────────────────────────────
+export HF_HOME="$HOME/.cache/huggingface"
+export TRANSFORMERS_CACHE="$HF_HOME/transformers"
+
+# ── Ollama ───────────────────────────────────────────────────────────────────
+export OLLAMA_HOST="http://localhost:11434"
+export OLLAMA_MODELS="$HOME/.ollama/models"
+
+# ── LangChain ────────────────────────────────────────────────────────────────
+export LANGCHAIN_TRACING_V2=false       # Set to true to enable tracing
+# export LANGCHAIN_API_KEY=""           # For LangSmith tracing
+
+# ── Misc ─────────────────────────────────────────────────────────────────────
+export EDITOR="code"
+export PAGER="less -R"
+export HISTSIZE=10000
+export SAVEHIST=10000

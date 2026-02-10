@@ -1,0 +1,41 @@
+{
+    // ═══════════════════════════════════════════════════════════════════════════
+    // Recommended VS Code Extensions for AI/ML Development
+    // Source: https://github.com/kagithamanoj/dotfiles-ai
+    // Install all: code --install-extension <id>
+    // ═══════════════════════════════════════════════════════════════════════════
+    "recommendations": [
+        // Python
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "ms-python.debugpy",
+        // Jupyter
+        "ms-toolsai.jupyter",
+        "ms-toolsai.jupyter-keymap",
+        "ms-toolsai.jupyter-renderers",
+        // AI Assistants
+        "github.copilot",
+        "github.copilot-chat",
+        // Git
+        "eamodio.gitlens",
+        "mhutchie.git-graph",
+        // Data / Visualization
+        "GrapeCity.gc-excelviewer",
+        "RandomFractalsInc.vscode-data-preview",
+        "mechatroner.rainbow-csv",
+        // Markdown
+        "yzhang.markdown-all-in-one",
+        "bierner.markdown-mermaid",
+        // Docker
+        "ms-azuretools.vscode-docker",
+        // Remote
+        "ms-vscode-remote.remote-ssh",
+        "ms-vscode-remote.remote-containers",
+        // Quality of Life
+        "streetsidesoftware.code-spell-checker",
+        "usernamehw.errorlens",
+        "oderwat.indent-rainbow",
+        "wayou.vscode-todo-highlight"
+    ]
+}

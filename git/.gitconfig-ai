@@ -1,0 +1,57 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# Git Configuration for AI/ML Projects
+# Source: https://github.com/kagithamanoj/dotfiles-ai
+# ═══════════════════════════════════════════════════════════════════════════════
+
+[user]
+    # Set your own values
+    # name = Manoj Kumar Kagitha
+    # email = your-email@example.com
+
+[init]
+    defaultBranch = main
+
+[core]
+    editor = code --wait
+    autocrlf = input
+    excludesfile = ~/.gitignore_global
+
+[pull]
+    rebase = true
+
+[push]
+    autoSetupRemote = true
+    default = current
+
+[merge]
+    conflictstyle = diff3
+
+[diff]
+    algorithm = histogram
+
+[rerere]
+    enabled = true
+
+[alias]
+    # ── Shortcuts ────────────────────────────────────────────────────────────
+    s = status -sb
+    co = checkout
+    br = branch
+    cm = commit -m
+    amend = commit --amend --no-edit
+    
+    # ── Logging ──────────────────────────────────────────────────────────────
+    lg = log --oneline --graph --decorate -20
+    ll = log --pretty=format:'%C(yellow)%h%Creset %s %C(cyan)(%cr)%Creset %C(green)<%an>%Creset' -20
+    last = log -1 HEAD --stat
+    
+    # ── Undo ─────────────────────────────────────────────────────────────────
+    unstage = reset HEAD --
+    undo = reset --soft HEAD~1
+    nuke = !git clean -fd && git checkout .
+    
+    # ── Info ─────────────────────────────────────────────────────────────────
+    branches = branch -a
+    tags = tag -l
+    stashes = stash list
+    contributors = shortlog -sn --no-merges

@@ -1,0 +1,67 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# AI/ML Development Shell Configuration
+# Source: https://github.com/kagithamanoj/dotfiles-ai
+# Add to your .zshrc:  source /path/to/dotfiles-ai/shell/.aliases
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ── Python & Virtual Environments ─────────────────────────────────────────────
+alias py="python3"
+alias pip="pip3"
+alias mkvenv="python3 -m venv .venv && source .venv/bin/activate && pip install --upgrade pip"
+alias activate="source .venv/bin/activate"
+alias deactivate="deactivate"
+alias pipreq="pip freeze > requirements.txt"
+alias pipinstall="pip install -r requirements.txt"
+
+# ── Jupyter & Notebooks ──────────────────────────────────────────────────────
+alias jn="jupyter notebook"
+alias jl="jupyter lab"
+alias jnb="jupyter nbconvert --to script"
+
+# ── Git Shortcuts ────────────────────────────────────────────────────────────
+alias gs="git status"
+alias ga="git add -A"
+alias gc="git commit -m"
+alias gp="git push"
+alias gpl="git pull"
+alias glog="git log --oneline --graph --decorate -15"
+alias gdiff="git diff --stat"
+alias gnuke="git clean -fd && git checkout ."
+
+# ── Docker ───────────────────────────────────────────────────────────────────
+alias dps="docker ps --format 'table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Ports}}'"
+alias dimg="docker images --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}'"
+alias dstop="docker stop \$(docker ps -q)"
+alias dclean="docker system prune -af"
+alias dc="docker compose"
+alias dcup="docker compose up -d"
+alias dcdown="docker compose down"
+
+# ── AI/ML Specific ──────────────────────────────────────────────────────────
+alias ollama-start="ollama serve &"
+alias ollama-list="ollama list"
+alias ollama-run="ollama run"
+alias gpu="nvidia-smi"
+alias gpu-watch="watch -n 1 nvidia-smi"
+alias cuda-version="nvcc --version"
+alias torch-check="python3 -c 'import torch; print(f\"PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}\")'"
+alias tf-check="python3 -c 'import tensorflow as tf; print(f\"TF {tf.__version__}, GPUs: {len(tf.config.list_physical_devices(\"GPU\"))}\")\'"
+
+# ── File Operations ──────────────────────────────────────────────────────────
+alias ll="ls -alFh"
+alias lt="ls -lt | head -20"
+alias tree="find . -print | sed -e 's;[^/]*/;|____;g;s;____|; |;g'"
+alias duse="du -sh * | sort -rh | head -20"
+alias count="find . -type f | wc -l"
+
+# ── Process Management ───────────────────────────────────────────────────────
+alias ports="lsof -i -n -P | grep LISTEN"
+alias memtop="ps aux --sort=-%mem | head -20"
+alias cputop="ps aux --sort=-%cpu | head -20"
+
+# ── Quick Navigation ────────────────────────────────────────────────────────
+alias projects="cd ~/projects"
+alias dl="cd ~/Downloads"
+alias ..="cd .."
+alias ...="cd ../.."
+alias ....="cd ../../.."
